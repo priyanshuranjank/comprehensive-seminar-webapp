@@ -1,10 +1,12 @@
+const path = require("path");
 const multer = require("multer");
 
+const uploadsDir = path.join(__dirname, "..", "uploads");
 
 // Set up multer storage
 const storage = multer.diskStorage({
   destination: function (req, file, cb) {
-    cb(null, "uploads/"); // Make sure this folder exists
+    cb(null, uploadsDir);
   },
   filename: function (req, file, cb) {
     cb(null, `${Date.now()}-${file.originalname}`); // Unique filename

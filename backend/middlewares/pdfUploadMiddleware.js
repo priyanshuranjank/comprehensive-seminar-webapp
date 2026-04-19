@@ -2,9 +2,11 @@ const multer = require("multer");
 const path = require("path");
 
 // Set up multer storage for PDF files
+const resumesDir = path.join(__dirname, "..", "uploads", "resumes");
+
 const storage = multer.diskStorage({
   destination: function (req, file, cb) {
-    cb(null, "uploads/resumes/"); // Store resumes in a separate folder
+    cb(null, resumesDir);
   },
   filename: function (req, file, cb) {
     cb(null, `resume-${Date.now()}${path.extname(file.originalname)}`);
